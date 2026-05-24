@@ -4,10 +4,10 @@ import os
 
 LEADERBOARD_FILE = "leaderboard.txt"
 
-
 # ---------------------------
 # Load leaderboard
 # ---------------------------
+
 def load_leaderboard():
     leaderboard = []
     if os.path.exists(LEADERBOARD_FILE):
@@ -17,14 +17,13 @@ def load_leaderboard():
                 leaderboard.append((name, int(score)))
     return sorted(leaderboard, key=lambda x: x[1], reverse=True)
 
-
 # ---------------------------
 # Save score
 # ---------------------------
+
 def save_score(name, score):
     with open(LEADERBOARD_FILE, "a") as file:
         file.write(f"{name},{score}\n")
-
 
 # ---------------------------
 # Show leaderboard
